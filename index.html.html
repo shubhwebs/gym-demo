@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IronPeak Fitness</title>
+<meta name="claude:search" content="A demo website for a gym, IronPeak Fitness. Visitors can see training programs, sample membership prices and timings, choose UPI or cash payment, and fill in a free trial form. Bold blue design with an animated barbell and weight plates.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#14181f;--mut:#556070;--blue:#1746c9;--red:#d32f2a;--acc:#22c55e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b22;--card:#222833;--ink:#eef0f4;--mut:#a8b1c0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b22;--card:#222833;--ink:#eef0f4;--mut:#a8b1c0;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3,.logo,.price{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:1}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 5%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blue);z-index:12}
+.logo{font-size:1.7rem}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+@media(max-width:620px){nav a:not(.btn){display:none}}
+.btn{display:inline-block;background:var(--acc);color:#14181f!important;font:600 1rem Barlow,sans-serif;padding:11px 20px;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:56px 5% 48px}
+h1{font-size:clamp(3.6rem,13vw,9rem);font-weight:900;max-width:9em}
+.hero p{max-width:32em;margin:18px 0 24px;font-size:1.15rem}
+.bar{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:48px}
+.bar i{display:block;width:clamp(12px,3vw,30px);border-radius:5px;height:130px;background:var(--red)}
+.bar i.b{height:110px;background:#0d2a80}.bar i.y{height:88px;background:var(--acc)}
+.bar b{height:14px;background:#cfd5df;flex:1;max-width:460px}
+.bar s{width:24px;height:14px;background:#cfd5df}
+section{padding:64px 5%;max-width:1100px;margin:auto}
+h2{font-size:clamp(2.4rem,7vw,4rem);margin-bottom:28px}
+.row{display:flex;gap:16px;padding:20px 0;border-top:2px solid color-mix(in srgb,var(--ink) 18%,transparent);flex-wrap:wrap;justify-content:space-between}
+.row h3{font-size:2rem;min-width:220px}.row p{color:var(--mut);flex:1;min-width:240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.plan{background:var(--card);border-top:14px solid var(--c);border-radius:6px;padding:24px}
+.plan h3{font-size:1.8rem}.price{font-size:3.4rem;margin:12px 0}
+.plan ul{padding-left:18px;margin-bottom:20px;color:var(--mut)}
+.note{color:var(--mut);font-size:.95rem;margin-top:16px}
+form{display:grid;gap:12px;max-width:440px}
+input,select{font:inherit;padding:12px;border:2px solid #8a94a6;border-radius:4px;background:var(--card);color:var(--ink);width:100%}
+input[type=radio]{width:auto;margin-right:8px}
+@media(prefers-reduced-motion:no-preference){
+.hero{overflow:hidden}
+.hero h1,.hero p,.hero>.btn{animation:up .7s both}
+.hero p{animation-delay:.15s}.hero>.btn{animation-delay:.3s}
+.bar{animation:lift 3.2s ease-in-out 1.8s infinite}
+.bar i{animation:load .55s cubic-bezier(.2,1.3,.4,1) both}
+.bar i:nth-of-type(-n+3){--x:-60vw}.bar i:nth-of-type(n+4){--x:60vw}
+.bar i:nth-of-type(3),.bar i:nth-of-type(4){animation-delay:.4s}
+.bar i:nth-of-type(2),.bar i:nth-of-type(5){animation-delay:.7s}
+.bar i:nth-of-type(1),.bar i:nth-of-type(6){animation-delay:1s}
+nav .btn{animation:pulse 2s infinite}
+.btn{transition:scale .2s}.btn:hover{scale:1.06}
+.plan:hover{translate:0 -8px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .6s var(--d),transform .6s var(--d),translate .25s}
+.row.rv{transform:translateX(-48px)}
+.rv.in{opacity:1;transform:none}
+}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes load{from{opacity:0;transform:translateX(var(--x))}}
+@keyframes lift{0%,60%,100%{transform:none}30%{transform:translateY(-22px)}}
+@keyframes pulse{from{box-shadow:0 0 0 0 #22c55ecc}to{box-shadow:0 0 0 12px #22c55e00}}
+footer{background:var(--blue);color:#fff;padding:28px 5%;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">IronPeak Fitness</span>
+  <nav><a href="#programs">Programs</a><a href="#plans">Plans</a><a href="#timings">Timings</a><a href="#pay">Payment</a><a class="btn" href="#trial">Free trial</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Lift heavier than yesterday.</h1>
+  <p>Coached strength and fitness training for beginners and regular lifters. Your first session is free.</p>
+  <a class="btn" href="#trial">Book your free trial</a>
+  <div class="bar" aria-hidden="true"><s></s><i class="y"></i><i class="b"></i><i></i><b></b><i></i><i class="b"></i><i class="y"></i><s></s></div>
+</div>
+
+<section id="programs">
+  <h2>Programs</h2>
+  <div class="row"><h3>Strength training</h3><p>Squat, bench and deadlift with form coaching and a plan that adds weight step by step.</p></div>
+  <div class="row"><h3>Cardio and HIIT</h3><p>Short, high-energy group sessions to build stamina.</p></div>
+  <div class="row"><h3>Functional fitness</h3><p>Kettlebells, ropes and bodyweight work for everyday strength and mobility.</p></div>
+  <div class="row"><h3>Personal training</h3><p>One coach, one plan, built around your goal and schedule.</p></div>
+</section>
+
+<section id="plans">
+  <h2>Membership plans</h2>
+  <div class="grid">
+    <div class="plan" style="--c:var(--acc)"><h3>Monthly</h3><div class="price">₹1,499</div><ul><li>Full gym access</li><li>General floor coaching</li></ul><a class="btn" href="#pay" data-plan="Monthly">Choose monthly</a></div>
+    <div class="plan" style="--c:var(--blue)"><h3>Quarterly</h3><div class="price">₹3,999</div><ul><li>Everything in monthly</li><li>Group classes</li></ul><a class="btn" href="#pay" data-plan="Quarterly">Choose quarterly</a></div>
+    <div class="plan" style="--c:var(--red)"><h3>Yearly</h3><div class="price">₹11,999</div><ul><li>Everything in quarterly</li><li>Diet guidance</li></ul><a class="btn" href="#pay" data-plan="Yearly">Choose yearly</a></div>
+  </div>
+  <p class="note">Sample prices for demo.</p>
+</section>
+
+<section id="timings">
+  <h2>Timings</h2>
+  <div class="row"><h3>Mon to Sat</h3><p>5:30 am to 10:30 pm</p></div>
+  <div class="row"><h3>Sunday</h3><p>7:00 am to 12:00 noon</p></div>
+  <p class="note">Sample timings. Add the gym’s address here.</p>
+</section>
+
+<section id="pay">
+  <h2>Payment</h2>
+  <form id="pf">
+    <select id="pl" aria-label="Plan"><option value="1499">Monthly, ₹1,499</option><option value="3999">Quarterly, ₹3,999</option><option value="11999">Yearly, ₹11,999</option></select>
+    <label><input type="radio" name="mode" value="upi" checked>UPI (GPay, PhonePe, Paytm)</label>
+    <label><input type="radio" name="mode" value="cash">Cash at reception</label>
+    <button class="btn">Continue</button>
+    <p id="pm" role="status"></p>
+  </form>
+</section>
+
+<section id="trial">
+  <h2>Book a free trial</h2>
+  <form id="f">
+    <input id="n" placeholder="Your name" aria-label="Your name" required>
+    <input id="p" type="tel" placeholder="10-digit mobile number" aria-label="Mobile number" pattern="[0-9]{10}" required>
+    <select id="s" aria-label="Plan"><option>Free trial</option><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select>
+    <button class="btn">Send request</button>
+    <p id="m" role="status"></p>
+  </form>
+</section>
+
+<footer>IronPeak Fitness. Demo website.</footer>
+
+<script>
+const WHATSAPP = ""; // Client's number with country code, digits only
+const $ = id => document.getElementById(id);
+const UPI_ID = ""; // Gym's merchant UPI ID
+document.querySelectorAll("[data-plan]").forEach(a => a.onclick = () => {
+  $("s").value = a.dataset.plan;
+  $("pl").selectedIndex = ["Monthly", "Quarterly", "Yearly"].indexOf(a.dataset.plan);
+});
+$("pf").onsubmit = e => {
+  e.preventDefault();
+  const amt = $("pl").value;
+  const fee = "₹" + Number(amt).toLocaleString("en-IN");
+  if (new FormData(e.target).get("mode") === "cash") {
+    $("pm").textContent = `Pay ${fee} in cash at the reception and collect your receipt.`;
+  } else if (UPI_ID) {
+    location.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=IronPeak%20Fitness&am=${amt}&cu=INR`;
+    $("pm").textContent = "Opening your UPI app. Show the payment confirmation at reception.";
+  } else {
+    $("pm").textContent = `Demo: no money taken. In the live site, your UPI app opens to pay ${fee}.`;
+  }
+};
+function count(el) {
+  const end = +el.textContent.replace(/\D/g, ""), start = performance.now();
+  const step = now => {
+    const k = Math.max(0, Math.min((now - start) / 900, 1));
+    el.textContent = "₹" + Math.round(end * k).toLocaleString("en-IN");
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (!x.isIntersecting) return;
+    io.unobserve(x.target);
+    x.target.classList.add("in");
+    const price = x.target.querySelector(".price");
+    if (price) count(price);
+  }), {threshold: .2});
+  document.querySelectorAll("section h2, .row, .plan").forEach(el => {
+    el.style.setProperty("--d", [...el.parentNode.children].indexOf(el) % 4 * .12 + "s");
+    el.classList.add("rv");
+    io.observe(el);
+  });
+}
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const text = `Hi, I am ${$("n").value} (${$("p").value}). Interested in: ${$("s").value}`;
+  if (WHATSAPP) window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
+  $("m").textContent = WHATSAPP ? "Opening WhatsApp with your request." : "Demo: request not sent. In the live site it will reach the gym on WhatsApp.";
+};
+</script>
+</body>
+</html>
